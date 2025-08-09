@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:8080
+
+### Health Check
+GET {{baseUrl}}/api/health
+
+### Get Current Time
+GET {{baseUrl}}/api/time
+
+### Get Rate Limit Config
+GET {{baseUrl}}/api/admin/rate-limit/config/api/health
+
+### Update Rate Limit Config
+POST {{baseUrl}}/api/admin/rate-limit/config?endpoint=api/time&maxRequests=3&timeWindowSeconds=60&enabled=true
+
+### Get Rate Limit Config
+GET {{baseUrl}}/api/admin/rate-limit/config/api/time
+
+########################################################
+
+### Configurar Rate Limit for /api/currency/convert
+
+POST {{baseUrl}}/api/admin/rate-limit/config?endpoint=api/currency/convert&maxRequests=3&timeWindowSeconds=60&enabled=false
+
+### Get Rate Limit Config
+GET {{baseUrl}}/api/admin/rate-limit/config/api/currency/convert
+
+### Get Currency Conversion
+GET {{baseUrl}}/api/currency/convert?amount=100
+
+### Get Currency Conversion
+GET {{baseUrl}}/api/currency/convert?amount=100&rate=3.8
